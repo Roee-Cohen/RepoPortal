@@ -1,0 +1,31 @@
+<div class="layout">
+  <header class="topbar">
+    <h1 class="app-name">RepoPortal</h1>
+    <div class="user-info">
+      <span>{{ username }}</span>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <nav class="nav-links">
+      <ul>
+        <li *ngFor="let item of navItems">
+          <a [routerLink]="['/home', item.path]">
+            <img class="nav-icon" [src]="item.icon" alt="{{ item.label }} Icon">
+            <span>{{ item.label }}</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <div class="nav-links logout-button">
+      <a (click)="logout()">
+        <img class="nav-icon" src="assets/icons/logout.svg" alt="Logout Icon" />
+        <span>Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

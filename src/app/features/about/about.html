@@ -1,0 +1,42 @@
+<section class="about-page">
+  <header class="hero">
+    <h1 class="fade-in">Welcome to DeviceScope</h1>
+    <p class="fade-in delay">Your hub for real-time telemetry, secure access, and smart device control.</p>
+  </header>
+
+  <div class="features-grid">
+    <div class="feature-card slide-up">
+      <img src="assets/icons/sensor.svg" alt="Telemetry Icon" />
+      <h3>Telemetry Sensors</h3>
+      <p>Monitor live data from connected devices with precision and speed.</p>
+    </div>
+
+    <div class="feature-card slide-up delay">
+      <img src="assets/icons/access.svg" alt="Access Tokens Icon" />
+      <h3>Secure Access</h3>
+      <p>Robust user management with JWT access and refresh tokens.</p>
+    </div>
+
+    <div class="feature-card slide-up delay-2">
+      <img src="assets/icons/roles.svg" alt="Role Enforcement Icon" />
+      <h3>Role Enforcement</h3>
+      <p>Granular control over who sees what : admin, operator, or user.</p>
+    </div>
+
+    <div class="feature-card slide-up delay-3">
+      <img src="assets/icons/live.svg" alt="Live Monitoring Icon" />
+      <h3>Live Watch</h3>
+      <p>Real Time dashboards and alerts for mission-critical monitoring.</p>
+    </div>
+  </div>
+
+    <div class="feature-card slide-up delay-3 user-card">
+      <h3>Who am I ?</h3>
+      <p>Lets find out <a class="link" (click)="TestMe()">here !</a></p>
+      <div *ngIf="user" class="user-details">
+        <h3>User Info</h3>
+        <p><strong>ID:</strong> {{ userId() }}</p>
+        <p><strong>Username:</strong> {{ userName() }}</p>
+      </div>
+    </div>
+</section>

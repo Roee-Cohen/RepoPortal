@@ -1,0 +1,12 @@
+@use '@angular/material' as mat;
+
+mat-toolbar {
+  background-color: var(--mat-sys-primary);
+  color: var(--mat-sys-on-primary);
+  font-weight: 500;
+  font-size: 1.2rem;
+}
+
+.app-container {
+  min-height: calc(100vh - 64px);
+}
