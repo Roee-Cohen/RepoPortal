@@ -1,1 +1,32 @@
-<p>live works!</p>
+<div>
+    <input [(ngModel)]="queryValue" placeholder="Search repos..." />
+    <button mat-raised-button color="primary" (click)="doSearch()">Search</button>
+</div>
+
+<h2>Results</h2>
+<div class="repo-list">
+    <mat-card *ngFor="let repo of repos()">
+    <h3>{{ repo.name }} (⭐ {{ repo.stars }})</h3>
+    <p>Owner: {{ repo.owner }}</p>
+    <a [href]="repo.htmlUrl" target="_blank">GitHub Link</a>
+    <button mat-button color="accent" (click)="favorite(repo)" [disabled]="repo.favorited">
+        {{ repo.favorited ? 'Favorited' : 'Favorite' }}
+    </button>
+    </mat-card>
+</div>
+
+<h2>Favorites</h2>
+<div class="repo-list">
+    <mat-card *ngFor="let repo of favorites()">
+    <h3>{{ repo.name }} (⭐ {{ repo.stars }})</h3>
+    <p>Status: {{ repo.analysisState }}</p>
+
+    <ng-container *ngIf="repo.analysisState === 'ready'">
+        <mat-select [(ngModel)]="repo.analysisData">
+        <mat-option *ngFor="let item of repo.analysisData" [value]="item">{{ item.title }}</mat-option>
+        </mat-select>
+    </ng-container>
+
+    <button mat-button color="warn" (click)="removeFavorite(repo)">Remove</button>
+    </mat-card>
+</div>
