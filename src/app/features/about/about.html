@@ -1,42 +1,34 @@
 <section class="about-page">
   <header class="hero">
-    <h1 class="fade-in">Welcome to DeviceScope</h1>
-    <p class="fade-in delay">Your hub for real-time telemetry, secure access, and smart device control.</p>
+    <h1 class="fade-in">Welcome to RepoGateway</h1>
+    <p class="fade-in delay">
+      Search GitHub repositories, save your favorites, and get instant insights powered by background analysis.
+    </p>
   </header>
 
   <div class="features-grid">
     <div class="feature-card slide-up">
-      <img src="assets/icons/sensor.svg" alt="Telemetry Icon" />
-      <h3>Telemetry Sensors</h3>
-      <p>Monitor live data from connected devices with precision and speed.</p>
+      <img src="assets/icons/auth.svg" alt="Authentication Icon" />
+      <h3>Authentication</h3>
+      <p>Secure login with JWT-based authentication. Guarded routes ensure only authenticated users can search and manage favorites.</p>
     </div>
 
     <div class="feature-card slide-up delay">
-      <img src="assets/icons/access.svg" alt="Access Tokens Icon" />
-      <h3>Secure Access</h3>
-      <p>Robust user management with JWT access and refresh tokens.</p>
+      <img src="assets/icons/search.svg" alt="Search Icon" />
+      <h3>Repository Search</h3>
+      <p>Search GitHub repositories by keyword and view key details such as stars, owner, description, and last updated time.</p>
     </div>
 
     <div class="feature-card slide-up delay-2">
-      <img src="assets/icons/roles.svg" alt="Role Enforcement Icon" />
-      <h3>Role Enforcement</h3>
-      <p>Granular control over who sees what : admin, operator, or user.</p>
+      <img src="assets/icons/favorites.svg" alt="Favorites Icon" />
+      <h3>Favorites & Analysis</h3>
+      <p>Save repositories to your favorites. A background worker fetches metadata and computes a health score with license, topics, and repo activity.</p>
     </div>
 
     <div class="feature-card slide-up delay-3">
-      <img src="assets/icons/live.svg" alt="Live Monitoring Icon" />
-      <h3>Live Watch</h3>
-      <p>Real Time dashboards and alerts for mission-critical monitoring.</p>
+      <img src="assets/icons/cache.svg" alt="Caching & Performance Icon" />
+      <h3>Caching & Performance</h3>
+      <p>Redis-backed caching and rate limiting keep searches fast and reliable, while RabbitMQ ensures async analysis jobs are processed efficiently.</p>
     </div>
   </div>
-
-    <div class="feature-card slide-up delay-3 user-card">
-      <h3>Who am I ?</h3>
-      <p>Lets find out <a class="link" (click)="TestMe()">here !</a></p>
-      <div *ngIf="user" class="user-details">
-        <h3>User Info</h3>
-        <p><strong>ID:</strong> {{ userId() }}</p>
-        <p><strong>Username:</strong> {{ userName() }}</p>
-      </div>
-    </div>
 </section>

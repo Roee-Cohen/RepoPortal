@@ -17,7 +17,7 @@ export class Home {
 
   navItems = [
     { label: 'About', path: 'about', icon: 'assets/icons/about.svg' },
-    { label: 'Search', path: 'search', icon: 'assets/icons/live.svg' },
+    { label: 'Search', path: 'search', icon: 'assets/icons/search.svg' },
   ];
 
   constructor(private authService: AuthService, private signalRService: SignalRService) {

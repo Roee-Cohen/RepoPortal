@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Live } from './search';
+import { Search } from './search';
 
-describe('Live', () => {
-  let component: Live;
-  let fixture: ComponentFixture<Live>;
+describe('Search', () => {
+  let component: Search;
+  let fixture: ComponentFixture<Search>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Live],
+      imports: [Search],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Live);
+    fixture = TestBed.createComponent(Search);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
