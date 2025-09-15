@@ -1,32 +1,183 @@
-<div>
-    <input [(ngModel)]="queryValue" placeholder="Search repos..." />
-    <button mat-raised-button color="primary" (click)="doSearch()">Search</button>
-</div>
+<div class="container">
+<!-- Repositories Card -->
+  <mat-card class="card">
+    <mat-card-title>
+      Repositories
+      <span class="count-badge">Count: {{ repos().length }}</span>
+    </mat-card-title>
+    <mat-card-content>
+      <div class="search-bar">
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Search repos</mat-label>
+          <input matInput [(ngModel)]="query" (keyup.enter)="onSearch()" />
+        </mat-form-field>
+        <button mat-raised-button color="primary" (click)="onSearch()">Search</button>
+      </div>
 
-<h2>Results</h2>
-<div class="repo-list">
-    <mat-card *ngFor="let repo of repos()">
-    <h3>{{ repo.name }} (⭐ {{ repo.stars }})</h3>
-    <p>Owner: {{ repo.owner }}</p>
-    <a [href]="repo.htmlUrl" target="_blank">GitHub Link</a>
-    <button mat-button color="accent" (click)="favorite(repo)" [disabled]="repo.favorited">
-        {{ repo.favorited ? 'Favorited' : 'Favorite' }}
-    </button>
-    </mat-card>
-</div>
+      <div class="table-wrapper">
+        <table mat-table [dataSource]="repos()" class="mat-elevation-z2">
 
-<h2>Favorites</h2>
-<div class="repo-list">
-    <mat-card *ngFor="let repo of favorites()">
-    <h3>{{ repo.name }} (⭐ {{ repo.stars }})</h3>
-    <p>Status: {{ repo.analysisState }}</p>
+          <!-- RepoId -->
+          <ng-container matColumnDef="repoId">
+            <th mat-header-cell *matHeaderCellDef>RepoId</th>
+            <td mat-cell *matCellDef="let repo">{{ repo.repoId }}</td>
+          </ng-container>
 
-    <ng-container *ngIf="repo.analysisState === 'ready'">
-        <mat-select [(ngModel)]="repo.analysisData">
-        <mat-option *ngFor="let item of repo.analysisData" [value]="item">{{ item.title }}</mat-option>
-        </mat-select>
+          <!-- Name -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>Name</th>
+            <td mat-cell *matCellDef="let repo">{{ repo.name }}</td>
+          </ng-container>
+
+          <!-- Owner -->
+          <ng-container matColumnDef="owner">
+            <th mat-header-cell *matHeaderCellDef>Owner</th>
+            <td mat-cell *matCellDef="let repo">{{ repo.owner }}</td>
+          </ng-container>
+
+          <!-- Stars -->
+          <ng-container matColumnDef="stars">
+            <th mat-header-cell *matHeaderCellDef>Stars</th>
+            <td mat-cell *matCellDef="let repo">{{ repo.stars }}</td>
+          </ng-container>
+
+          <!-- Updated -->
+          <ng-container matColumnDef="updatedAt">
+            <th mat-header-cell *matHeaderCellDef>Updated</th>
+            <td mat-cell *matCellDef="let repo">{{ repo.updatedAt }}</td>
+          </ng-container>
+
+          <!-- Action -->
+          <ng-container matColumnDef="action">
+            <th mat-header-cell *matHeaderCellDef>Action</th>
+            <td mat-cell *matCellDef="let repo">
+              <button *ngIf="!isFavorite(repo.repoId)" mat-raised-button color="accent" (click)="addFavorite(repo)">
+                Add
+              </button>
+              <span *ngIf="isFavorite(repo.repoId)" class="favorited">✓ Favorited</span>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="repoColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: repoColumns;"></tr>
+        </table>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+<!-- Nested -->
+<!-- <table mat-table
+       [dataSource]="favorites()" multiTemplateDataRows
+       class="mat-elevation-z8">
+  @for (column of favColumns; track column) {
+    <ng-container matColumnDef="{{column}}">
+      <th mat-header-cell *matHeaderCellDef>{{column}}</th>
+      <td mat-cell *matCellDef="let element">{{element[column]}}</td>
     </ng-container>
+  }
+  <ng-container matColumnDef="expand">
+    <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+    <td mat-cell *matCellDef="let element">
+      <button
+        matIconButton
+        aria-label="expand row"
+        (click)="toggle(element); $event.stopPropagation()"
+        class="example-toggle-button"
+        [class.example-toggle-button-expanded]="isExpanded(element)">
+        <mat-icon>keyboard_arrow_down</mat-icon>
+      </button>
+    </td>
+  </ng-container>
 
-    <button mat-button color="warn" (click)="removeFavorite(repo)">Remove</button>
-    </mat-card>
+  <ng-container matColumnDef="expandedDetail">
+    <td mat-cell *matCellDef="let element" [attr.colspan]="favColumnsWithExpand.length">
+      <div *ngIf="isExpanded(element)"class="example-element-detail-wrapper"
+        [class.example-element-detail-wrapper-expanded]="isExpanded(element)">
+        <div class="example-element-detail">
+          <div class="example-element-diagram">
+            <p class="analysis-row"><strong>License:</strong> {{ element.analysis.licenseSpdxId }}</p>
+            <p class="analysis-row"><strong>Primary Language:</strong> {{ element.analysis.primaryLanguage }}</p>
+            <p class="analysis-row"><strong>Readme Length:</strong> {{ element.analysis.readmeLength }}</p>
+            <p class="analysis-row"><strong>Open Issues:</strong> {{ element.analysis.openIssues }}</p>
+            <p class="analysis-row"><strong>Forks:</strong> {{ element.analysis.forks }}</p>
+            <p class="analysis-row"><strong>Stars Snapshot:</strong> {{ element.analysis.starsSnapshot }}</p>
+            <p class="analysis-row"><strong>Activity Days:</strong> {{ element.analysis.activityDays }}</p>
+            <p class="analysis-row"><strong>Default Branch:</strong> {{ element.analysis.defaultBranch }}</p>
+            <p class="analysis-row"><strong>Health Score:</strong> {{ element.analysis.healthScore }}</p>
+            <p class="analysis-row"><strong>Analyzed At:</strong> {{ element.analysis.analyzedAt | date:'short' }}</p>
+          </div>
+        </div>
+      </div>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="favColumnsWithExpand"></tr>
+  <tr mat-row *matRowDef="let element; columns: favColumnsWithExpand;"
+      class="example-element-row"
+      [class.example-expanded-row]="isExpanded(element)"
+      (click)="toggle(element)">
+  </tr>
+  <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="example-detail-row"></tr>
+
+</table> -->
+
+
+<table mat-table [dataSource]="favorites()" multiTemplateDataRows class="mat-elevation-z8">
+
+  <!-- Main Columns -->
+  <ng-container *ngFor="let column of favColumns" [matColumnDef]="column">
+    <th mat-header-cell *matHeaderCellDef>{{ column }}</th>
+    <td mat-cell *matCellDef="let element">{{ element[column] }}</td>
+  </ng-container>
+
+  <!-- Expand Column -->
+  <ng-container matColumnDef="expand">
+    <th mat-header-cell *matHeaderCellDef>&nbsp;</th>
+    <td mat-cell *matCellDef="let element">
+      <button mat-icon-button
+              aria-label="expand row"
+              (click)="toggle(element); $event.stopPropagation()"
+              [class.example-toggle-button-expanded]="isExpanded(element)">
+        <mat-icon>keyboard_arrow_down</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
+  <!-- Expanded Detail Column -->
+  <ng-container matColumnDef="expandedDetail">
+    <td mat-cell *matCellDef="let element" [attr.colspan]="favColumnsWithExpand.length">
+      <!-- Only render if the row is expanded -->
+      <div *ngIf="isExpanded(element)" class="example-element-detail-wrapper example-element-detail-wrapper-expanded">
+        <div class="example-element-detail">
+          <div class="example-element-diagram">
+            <p><strong>License:</strong> {{ element.analysis?.licenseSpdxId }}</p>
+            <p><strong>Primary Language:</strong> {{ element.analysis?.primaryLanguage }}</p>
+            <p><strong>Readme Length:</strong> {{ element.analysis?.readmeLength }}</p>
+            <p><strong>Open Issues:</strong> {{ element.analysis?.openIssues }}</p>
+            <p><strong>Forks:</strong> {{ element.analysis?.forks }}</p>
+            <p><strong>Stars Snapshot:</strong> {{ element.analysis?.starsSnapshot }}</p>
+            <p><strong>Activity Days:</strong> {{ element.analysis?.activityDays }}</p>
+            <p><strong>Default Branch:</strong> {{ element.analysis?.defaultBranch }}</p>
+            <p><strong>Health Score:</strong> {{ element.analysis?.healthScore }}</p>
+            <p><strong>Analyzed At:</strong> {{ element.analysis?.analyzedAt | date:'short' }}</p>
+          </div>
+        </div>
+      </div>
+    </td>
+  </ng-container>
+
+  <!-- Header Row -->
+  <tr mat-header-row *matHeaderRowDef="favColumnsWithExpand"></tr>
+
+  <!-- Main Rows -->
+  <tr mat-row *matRowDef="let element; columns: favColumnsWithExpand"
+      class="example-element-row"
+      [class.example-expanded-row]="isExpanded(element)"
+      (click)="toggle(element)">
+  </tr>
+
+  <!-- Expanded Detail Rows -->
+  <tr mat-row *matRowDef="let element; columns: ['expandedDetail']" class="example-detail-row"></tr>
+
+</table>
 </div>

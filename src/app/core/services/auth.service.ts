@@ -6,6 +6,7 @@ import { environment } from '../../../environments/environment';
 import { NotificationService } from './notification.service';
 import { Router } from '@angular/router';
 import { LoginRequest, LoginResponse, RegisterRequest } from '../models/auth.models';
+import { SignalRService } from './signalR.service';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -18,6 +19,7 @@ export class AuthService {
     private http: HttpClient,
     private tokenService: TokenStorageService,
     private notificationService: NotificationService,
+    private signalRService: SignalRService,
     private router: Router
   ) {}
 
@@ -34,6 +36,7 @@ export class AuthService {
   }
 
   logout(message: string) {
+    this.signalRService.stopConnection(); // stop SignalR
     this.tokenService.clearTokens();
     this.notificationService.show(message);
     this.router.navigate(['/login']);
@@ -50,5 +53,9 @@ export class AuthService {
   getUsername(): string {
     const user = this.currentUser;
     return user?.username ?? '';
+  }
+
+  getToken(): string {
+    return this.tokenService.getAccessToken() ?? '';
   }
 }

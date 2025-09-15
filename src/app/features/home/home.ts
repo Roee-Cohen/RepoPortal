@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { AuthService } from '../../core/services/auth.service';
 import { COMMON_IMPORTS } from '../../shared/common.imports';
 import { RouterModule } from '@angular/router';
+import { SignalRService } from '../../core/services/signalR.service';
 
 @Component({
   selector: 'app-home',
@@ -19,8 +20,9 @@ export class Home {
     { label: 'Search', path: 'search', icon: 'assets/icons/live.svg' },
   ];
 
-  constructor(private authService: AuthService) {
+  constructor(private authService: AuthService, private signalRService: SignalRService) {
     this.username = this.authService.getUsername();
+    this.signalRService.startConnection(this.authService.getToken());
   }
 
   logout() {

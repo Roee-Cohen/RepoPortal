@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { RepoSearchResponse, Repo } from '../models/repos.models';
+import { RepoSearchResponse, FavoriteDto, Favorite } from '../models/repos.models';
 
 @Injectable({ providedIn: 'root' })
 export class SearchService {
@@ -12,15 +12,14 @@ export class SearchService {
     return this.http.get<RepoSearchResponse>(`${environment.repoApiUrl}?q=${query}`);
   }
 
-  getFavorites(): Observable<Repo[]> {
-    return this.http.get<Repo[]>(`${environment.repoApiUrl}/favorites`);
+  getFavorites(): Observable<Favorite[]> {
+    return this.http.get<Favorite[]>(`${environment.favoritesApiUrl}`);
   }
 
-  favoriteRepo(repoId: string): Observable<void> {
-    return this.http.post<void>(`${environment.repoApiUrl}/favorites`, { repoId });
+  favoriteRepo(repoDto: FavoriteDto): Observable<void> {
+    return this.http.post<void>(`${environment.favoritesApiUrl}`, repoDto);
   }
-
-  getAnalysis(repoId: string): Observable<any> {
-    return this.http.get<any>(`${environment.repoApiUrl}/favorites/${repoId}/analysis`);
+  removeFavorite(repoId: string): Observable<void> {
+    return this.http.delete<void>(`${environment.favoritesApiUrl}/${repoId}`);
   }
 }
