@@ -1,13 +1,15 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable } from '@angular/core';
 import * as signalR from '@microsoft/signalr';
 import { RepoAnalysis } from '../models/repos.models';
 import { environment } from '../../../environments/environment';
+import { Subject } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class SignalRService {
   private hubConnection!: signalR.HubConnection;
 
-  public messages = signal<RepoAnalysis[]>([]);
+  private repoUpdateSubject = new Subject<RepoAnalysis>();
+  public repoUpdate$ = this.repoUpdateSubject.asObservable();
 
   startConnection(token: string) {
     this.hubConnection = new signalR.HubConnectionBuilder()
@@ -24,7 +26,7 @@ export class SignalRService {
 
     // Listen to updates
     this.hubConnection.on('ReceiveReport', (repo: RepoAnalysis) => {
-      console.log('Received repo update:', repo);
+      this.repoUpdateSubject.next(repo);
     });
   }
 

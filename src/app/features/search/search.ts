@@ -5,6 +5,7 @@ import { COMMON_IMPORTS } from '../../shared/common.imports';
 import { MaterialModule } from '../../shared/material.module';
 import { SignalRService } from '../../core/services/signalR.service';
 import { MatTableModule } from '@angular/material/table';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-search',
@@ -13,6 +14,7 @@ import { MatTableModule } from '@angular/material/table';
   styleUrl: './search.scss',
 })
 export class Search {
+  private repoSub?: Subscription;
   query = '';
   repos = signal<RepoRo[]>([]);
   favorites = signal<Favorite[]>([]);
@@ -26,6 +28,14 @@ export class Search {
 
   ngOnInit() {
     this.loadFavorites();
+
+    this.repoSub = this.signalRService.repoUpdate$.subscribe((repo) => {
+      this.favorites.update((list) =>
+        list.map((fav) =>
+          fav.repoId === repo.repoId ? { ...fav, analysisState: 'ready', analysis: repo } : fav
+        )
+      );
+    });
   }
 
   toggle(element: Favorite) {
@@ -39,7 +49,7 @@ export class Search {
 
   loadFavorites() {
     this.searchService.getFavorites().subscribe((res) => {
-      this.favorites.set(res.map((fav) => ({ ...fav, isExpanded: false })));
+      this.favorites.set(res);
     });
   }
 
@@ -74,5 +84,9 @@ export class Search {
 
   getAnalysisKeys(fav: Favorite): (keyof RepoAnalysis)[] {
     return fav.analysis ? (Object.keys(fav.analysis) as (keyof RepoAnalysis)[]) : [];
+  }
+
+  ngOnDestroy(): void {
+    this.repoSub?.unsubscribe();
   }
 }
