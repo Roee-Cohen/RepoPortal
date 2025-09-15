@@ -3,32 +3,12 @@ import { SearchService } from '../../core/services/search.service';
 import { Favorite, FavoriteDto, RepoAnalysis, RepoRo } from '../../core/models/repos.models';
 import { COMMON_IMPORTS } from '../../shared/common.imports';
 import { MaterialModule } from '../../shared/material.module';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { MatSelectModule } from '@angular/material/select';
 import { SignalRService } from '../../core/services/signalR.service';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatCardModule } from '@angular/material/card';
-import { MatInputModule } from '@angular/material/input';
-import { MatButtonModule } from '@angular/material/button';
 import { MatTableModule } from '@angular/material/table';
-import { MatExpansionModule } from '@angular/material/expansion';
-// import { TableFavorite } from '../../core/models/table-favorites.model';
 
 @Component({
   selector: 'app-search',
-  imports: [
-    COMMON_IMPORTS,
-    MaterialModule,
-    MatProgressSpinnerModule,
-    MatSelectModule,
-    MatTableModule,
-    MatButtonModule,
-    MatInputModule,
-    MatCardModule,
-    MatSelectModule,
-    MatFormFieldModule,
-    MatExpansionModule,
-  ],
+  imports: [COMMON_IMPORTS, MaterialModule, MatTableModule],
   templateUrl: './search.html',
   styleUrl: './search.scss',
 })
@@ -39,20 +19,8 @@ export class Search {
   expandedElementId: string | null = null;
 
   repoColumns = ['repoId', 'name', 'owner', 'stars', 'updatedAt', 'action']; // DO NOT USE THIS
-  favColumns = ['repoId', 'name', 'owner', 'stars', 'updatedAt', 'analysisState', 'action'];
-  favColumnsWithExpand = [...this.favColumns, 'expand'];
-  analysisColumns = [
-    'license',
-    'primaryLanguage',
-    'readmeLength',
-    'openIssues',
-    'forks',
-    'starsSnapshot',
-    'activityDays',
-    'defaultBranch',
-    'healthScore',
-    'analyzedAt',
-  ];
+  favColumns = ['repoId', 'name', 'owner', 'stars', 'updatedAt', 'analysisState'];
+  favColumnsWithExpand = [...this.favColumns, 'remove', 'expand'];
 
   constructor(private searchService: SearchService, private signalRService: SignalRService) {}
 
@@ -61,9 +29,8 @@ export class Search {
   }
 
   toggle(element: Favorite) {
-    console.log('Toggling element:', element);
+    if (element.analysisState !== 'ready') return;
     this.expandedElementId = this.isExpanded(element) ? null : element.repoId;
-    console.log(element, this.expandedElementId);
   }
 
   isExpanded(element: Favorite) {
@@ -72,7 +39,6 @@ export class Search {
 
   loadFavorites() {
     this.searchService.getFavorites().subscribe((res) => {
-      console.log('Loaded favorites:', res);
       this.favorites.set(res.map((fav) => ({ ...fav, isExpanded: false })));
     });
   }
@@ -109,8 +75,4 @@ export class Search {
   getAnalysisKeys(fav: Favorite): (keyof RepoAnalysis)[] {
     return fav.analysis ? (Object.keys(fav.analysis) as (keyof RepoAnalysis)[]) : [];
   }
-  // getAnalysisKeys(fav: Favorite): string[] {
-  //   const a = fav.analysis ? Object.keys(fav.analysis) : [];
-  //   return a;
-  // }
 }

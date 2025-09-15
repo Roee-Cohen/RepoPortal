@@ -26,6 +26,7 @@ mat-card-content {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  margin: 10px 0px;
 }
 
 .search-bar {
@@ -55,120 +56,30 @@ table {
   font-weight: bold;
 }
 
-.expansion-row td {
-  padding: 0;
-  border: none;
-}
-
-.analysis-panel {
-  width: 100%;
-  box-shadow: none;
-  border-radius: 4px;
-}
-
-.analysis-fields {
-  padding: 1rem;
-  background-color: #f9f9f9;
-}
-
-
-.header-row,
-.panel-row {
-  display: flex;
-  font-weight: bold;
-}
-
-.col {
-  flex: 1;
-  padding: 0 8px;
-}
-
-.name { flex: 2; }
-.owner { flex: 2; }
-.stars { flex: 1; }
-.updated { flex: 2; }
-
-.fav-details {
-  padding: 16px;
-  background: #f9f9f9;
-}
-
-.analysis-row {
-  margin-bottom: 4px;
-}
-
-.analysis-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
-  gap: 1rem;
-}
-
-table {
-  width: 100%;
-}
-
-tr.example-detail-row {
+tr.favorite-detail-row {
   height: 0;
 }
 
-tr.example-element-row {
+tr.favorite-element-row {
   cursor: pointer;
 }
 
-tr.example-element-row:not(.example-expanded-row):hover {
+tr.favorite-element-row:not(.favorite-expanded-row):hover {
   background: whitesmoke;
 }
 
-tr.example-element-row:not(.example-expanded-row):active {
+tr.favorite-element-row:not(.favorite-expanded-row):active {
   background: #efefef;
 }
 
-.example-element-row td {
+.favorite-element-row td {
   border-bottom-width: 0;
 }
 
-.example-element-detail-wrapper {
+.favorite-element-detail-wrapper {
   overflow: hidden;
   display: grid;
   grid-template-rows: 0fr;
   grid-template-columns: 100%;
   transition: grid-template-rows 225ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.example-element-detail-wrapper-expanded {
-  grid-template-rows: 1fr;
-}
-
-.example-element-detail {
-  display: flex;
-  min-height: 0;
-}
-
-.example-element-diagram {
-  min-width: 80px;
-  padding: 8px;
-  font-weight: lighter;
-  margin: 8px 0;
-}
-
-.example-element-symbol {
-  font-weight: bold;
-  font-size: 40px;
-  line-height: normal;
-}
-
-.example-element-description {
-  padding: 16px;
-}
-
-.example-element-description-attribution {
-  opacity: 0.5;
-}
-
-.example-toggle-button {
-  transition: transform 225ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.example-toggle-button-expanded {
-  transform: rotate(180deg);
 }
