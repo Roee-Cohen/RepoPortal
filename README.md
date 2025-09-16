@@ -6,22 +6,22 @@ It provides users with a clean interface to browse repositories, manage favorite
 ## 🖥 UI Screenshots
 
 Login Page  
-![Home Page](screenshots/login.png)
+![Home Page](./screenshots/login.PNG)
 
 About Page  
-![About Page](screenshots/about.png)
+![About Page](./screenshots/about.PNG)
 
 Repo Page
-![Repo Page](screenshots/repo_page.png)
+![Repo Page](./screenshots/repo_page.PNG)
 
 Repo Search  
-![Repo Search](screenshots/search.png)
+![Repo Search](./screenshots/search.PNG)
 
 Favorites  
-![Favorites](screenshots/favorites.png)
+![Favorites](./screenshots/favorites.PNG)
 
 Analysis Report  
-![Analysis Report](screenshots/analysis_view.png)
+![Analysis Report](./screenshots/analysis_view.PNG)
 
 ## ✨ Features
 
