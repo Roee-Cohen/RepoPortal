@@ -1,59 +1,97 @@
-# RepoPortal
+## 📡 RepoPortal
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.2.2.
+RepoPortal is the client-facing Angular application in the Repository Platform.
+It provides users with a clean interface to browse repositories, manage favorites, and view analysis reports from RepoAnalyzer via RepoGateway.
 
-## Development server
+## ✨ Features
 
-To start a local development server, run:
+🛠 Repository Browsing
 
-```bash
+- Search repositories by name or topic
+- View repository metadata: stars, forks, issues, last update, primary language
+- Display analysis reports including Health Score
+
+⭐ Favorites Management
+
+- Add/remove repositories to/from favorites
+- Favorites are synced with backend via RepoGateway
+- Updates dynamically when a repository is re-favorited
+
+🚦 Notifications
+
+- Alerts for analysis updates
+- Error handling for API failures with user-friendly messages
+
+🖥 UI Components
+
+- Repository List: Displays repository cards with metadata
+- Favorites List: Shows user's favorited repositories
+- Search Bar: Filter repositories by name or topic
+- Analysis Report: Detailed view including Health Score and repository activity
+
+🔒 Secure Configuration
+
+- API base URL stored in environment.ts
+- Tokens and secrets managed by backend; frontend never stores sensitive data
+
+📝 Logging & Error Handling
+
+- Console logging during development
+- User-friendly alerts on API or network errors
+
+🏗 Architecture
+
+```
+flowchart LR
+  User --> RepoPortal[Angular SPA]
+  RepoPortal --> RepoGateway
+  RepoGateway --> RepoAnalyzer
+  RepoAnalyzer --> Postgres[(PostgreSQL DB)]
+  RepoAnalyzer --> RabbitMQ[(RabbitMQ Bus)]
+```
+
+## ⚙ App Configuration
+
+src/environments/environment.ts
+
+```
+export const environment = {
+  production: false,
+  signalR: 'http://localhost:5001/hubs/reports',
+  authApiUrl: 'http://localhost:5001/api/Auth',
+  repoApiUrl: 'http://localhost:5001/api/Repo',
+  favoritesApiUrl: 'http://localhost:5001/api/Favorites',
+};
+```
+
+🚀 Run Locally
+
+```
+# Install dependencies
+npm install
+
+# Run Angular app
 ng serve
+
+# Navigate to
+http://localhost:4200
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## 🧩 Related Services
 
-## Code scaffolding
+- RepoGateway: API for favorites, search, and analysis reports
+- RepoAnalyzer: Backend analysis engine
+- Client (RepoPortal): Angular SPA
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 📌 Roadmap
 
-```bash
-ng generate component component-name
-```
+- Add offline caching with IndexedDB
+- Implement advanced filtering and sorting
+- Add unit and integration tests
+- Add e2e tests with Cypress
+- Dark mode and responsive design improvements
+- Run on Apollo
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 📜 License
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+MIT
