@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { User } from '../../core/models/auth.models';
 import { COMMON_IMPORTS } from '../../shared/common.imports';
 
 @Component({
@@ -9,15 +8,5 @@ import { COMMON_IMPORTS } from '../../shared/common.imports';
   styleUrl: './about.scss',
 })
 export class About {
-  user: User | null = null;
-
   constructor() {}
-
-  userName(): string {
-    return this.user?.userName || 'N/A';
-  }
-
-  userId(): string {
-    return this.user?.userId || 'N/A';
-  }
 }

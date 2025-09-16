@@ -41,10 +41,4 @@ export class TokenStorageService {
     if (!payload) return true;
     return payload.exp < Date.now() / 1000;
   }
-
-  getTokenExpirationDate(): Date | null {
-    const payload = this.parseToken();
-    if (!payload) return null;
-    return new Date(payload.exp * 1000);
-  }
 }

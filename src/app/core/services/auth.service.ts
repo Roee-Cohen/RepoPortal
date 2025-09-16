@@ -12,8 +12,6 @@ import { SignalRService } from './signalR.service';
 export class AuthService {
   readonly TOKEN_EXPIRED = 'Session expired. Please log in again.';
   readonly LOGOUT_MESSAGE = 'You have been logged out.';
-  readonly REDIRECT_MESSAGE = 'Redirecting to entry page.';
-  readonly ANALYSIS_COMPLETE = 'Analysis complete. You can view the results in the Analysis tab.';
 
   constructor(
     private http: HttpClient,
