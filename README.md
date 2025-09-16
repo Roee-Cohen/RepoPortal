@@ -103,14 +103,15 @@ http://localhost:4200
 - RepoAnalyzer: Backend analysis engine
 - Client (RepoPortal): Angular SPA
 
-## 📌 Roadmap
+## 📌 Tradeoffs & Next Steps
 
-- Add offline caching with IndexedDB
+- Implement components with ARIA
 - Implement advanced filtering and sorting
 - Add unit and integration tests
 - Add e2e tests with Cypress
 - Dark mode and responsive design improvements
 - Run on Apollo
+- Add refresh tokens
 
 ## 📜 License
 

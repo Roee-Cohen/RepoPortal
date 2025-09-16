@@ -1,6 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { About } from './about';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { ActivatedRoute } from '@angular/router';
+import { of } from 'rxjs';
 
 describe('About', () => {
   let component: About;
@@ -8,9 +11,8 @@ describe('About', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [About]
-    })
-    .compileComponents();
+      imports: [HttpClientTestingModule, About],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(About);
     component = fixture.componentInstance;

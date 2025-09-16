@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { User } from '../../core/models/auth.models';
 import { COMMON_IMPORTS } from '../../shared/common.imports';
 
 @Component({
