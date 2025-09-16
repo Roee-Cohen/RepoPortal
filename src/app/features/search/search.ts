@@ -6,6 +6,7 @@ import { MaterialModule } from '../../shared/material.module';
 import { SignalRService } from '../../core/services/signalR.service';
 import { MatTableModule } from '@angular/material/table';
 import { Subscription } from 'rxjs';
+import { NotificationService } from '../../core/services/notification.service';
 
 @Component({
   selector: 'app-search',
@@ -24,12 +25,17 @@ export class Search {
   favColumns = ['repoId', 'name', 'owner', 'stars', 'updatedAt', 'analysisState'];
   favColumnsWithExpand = [...this.favColumns, 'remove', 'expand'];
 
-  constructor(private searchService: SearchService, private signalRService: SignalRService) {}
+  constructor(
+    private searchService: SearchService,
+    private signalRService: SignalRService,
+    private notificationService: NotificationService
+  ) {}
 
   ngOnInit() {
     this.loadFavorites();
 
     this.repoSub = this.signalRService.repoUpdate$.subscribe((repo) => {
+      this.notificationService.show(`Analysis ready for ${repo.name}`);
       this.favorites.update((list) =>
         list.map((fav) =>
           fav.repoId === repo.repoId ? { ...fav, analysisState: 'ready', analysis: repo } : fav
