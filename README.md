@@ -3,6 +3,26 @@
 RepoPortal is the client-facing Angular application in the Repository Platform.
 It provides users with a clean interface to browse repositories, manage favorites, and view analysis reports from RepoAnalyzer via RepoGateway.
 
+## 🖥 UI Screenshots
+
+Login Page  
+![Home Page](screenshots/login.png)
+
+About Page  
+![About Page](screenshots/about.png)
+
+Repo Page
+![Repo Page](screenshots/repo_page.png)
+
+Repo Search  
+![Repo Search](screenshots/search.png)
+
+Favorites  
+![Favorites](screenshots/favorites.png)
+
+Analysis Report  
+![Analysis Report](screenshots/analysis_view.png)
+
 ## ✨ Features
 
 🛠 Repository Browsing
